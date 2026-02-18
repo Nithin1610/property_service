@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package property.v1;
+
+option go_package = ".";
+
+import "property.proto";
+import "rooms.proto";
+
+service PropertyService {
+  rpc UpdatePropertyByHostId(UpdatePropertyRequest) returns(UpdatePropertyResponse);
+  rpc GetPropertyById(GetPropertyByIdRequest) returns(GetPropertyByIdResponse);  
+  rpc AddRooms(AddRoomRequest) returns(AddRoomResponse);
+}

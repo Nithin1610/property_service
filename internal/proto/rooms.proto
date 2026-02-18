@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package property.v1;
+
+option go_package = ".";
+
+import "google/protobuf/timestamp.proto";
+
+message tenureDetails{
+    int64 id=1;
+    string tenure_name=2;
+    string discount_percentage=3;
+}
+
+message roomDetails{
+    int64 id=1;
+    string room_type=2;
+    string room_price=3;
+}
+message RoomImage {
+  int64 id = 1;
+  string image_name = 2;
+  string image_url = 3;
+}
+
+message Room {
+  string id = 1;
+  string property_id = 2;
+
+  string room_name = 3;
+  int32 floor_number = 4;
+  roomDetails room_type= 5;
+  tenureDetails tenure_details = 6;
+
+  string room_amenities = 7;
+  int32 guest_count = 8;
+
+  string check_in_time = 9;   
+  string check_out_time = 10; 
+
+  double price_per_hour = 11;
+  double price_per_day = 12;
+  double price_per_session = 13;
+
+  double minimum_price_range = 14;
+  double maximum_price_range = 15;
+
+  bool hourly_enabled = 16;
+  bool auto_renewal = 17;
+
+  string status = 18; // active | inactive | expired
+  bool is_blocked = 19;
+
+  repeated RoomImage images = 20;
+
+  google.protobuf.Timestamp created_at = 21;
+}
+
+message AddRoomRequest {
+  string property_id = 1;
+
+  string room_name = 2;
+  int32 floor_number = 3;
+  int32 room_type_id = 4;
+  int32 tenure_details_id = 5;
+
+  string room_amenities = 6;
+  int32 guest_count = 7;
+
+  string check_in_time = 8;
+  string check_out_time = 9;
+
+  double price_per_hour = 10;
+  double price_per_day = 11;
+  double price_per_session = 12;
+
+  double minimum_price_range = 13;
+  double maximum_price_range = 14;
+
+  bool hourly_enabled = 15;
+  bool auto_renewal = 16;
+
+  repeated RoomImage images = 17;
+}
+
+message AddRoomResponse {
+  Room room = 1;
+  string status = 2;
+  string message = 3;
+}

@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+package property.v1;
+
+option go_package = ".";
+
+
+
+// ==========================
+// MESSAGES
+// ==========================
+message Property {
+  string id = 1;
+  string host_id = 2;
+
+  string owner_first_name = 3;
+  string owner_last_name = 4;
+  string property_name = 5;
+
+  int64 category_id = 6;
+
+  string description = 7;
+  string address = 8;
+  string city = 9;
+  string state = 10;
+  string postal_code = 11;
+
+  double latitude = 12;
+  double longitude = 13;
+
+  //PropertyStatus status = 14;
+  bool admin_approved = 14;
+
+  string created_at = 15;
+  string updated_at = 16;
+  string check_in=17;
+  string check_out=18;
+  string govt_id=19;
+  string govt_id_num=20;
+  string govt_doc=21;
+  repeated property_documents property_docs=22;
+  repeated string amenities=23;
+  repeated string housing_rules=24;
+  repeated property_images property_images=25; 
+  string category_name=26;
+}
+
+// ==========================
+// REQUEST / RESPONSE
+// ==========================
+
+// ADD
+message AddPropertyRequest {
+  string host_id = 1;
+  string owner_first_name = 2;
+  string owner_last_name = 3;
+  string property_name = 4;
+  int64 category_id = 5;
+  string description = 6;
+  string address = 7;
+  string city = 8;
+  string state = 9;
+  string postal_code = 10;
+  string check_in=11;
+  string check_out=12;
+  string govt_id=13;
+  string govt_id_num=14;
+  string govt_doc=15;
+  repeated property_documents property_docs=16;
+  repeated string amenities=17;
+  repeated string housing_rules=18;
+  repeated property_images property_images=19; 
+}
+message property_images{
+    int64 image_id=1;
+    string image_name=2;
+    string image=3;
+    string image_label=4;
+}
+message property_documents{
+    int64 doc_id=1;
+    string doc_name=2;
+    string doc=3;
+}
+message AddPropertyResponse {
+  Property property = 1;
+  string status=2;
+  string error_code=3;
+  string message=4;
+}
+message UpdatePropertyRequest {
+  string property_id = 1;
+
+  string owner_first_name = 2;
+  string owner_last_name = 3;
+  string property_name = 4;
+  int64  category_id = 5;
+  string description = 6;
+  string address = 7;
+  string city = 8;
+  string state = 9;
+  string postal_code = 10;
+  string check_in = 11;
+  string check_out = 12;
+  repeated string amenities = 13;
+  repeated string housing_rules = 14;
+  string govt_id=15;
+  string govt_id_num=16;
+  string govt_doc=17;
+  repeated property_documents property_docs=18;
+  repeated property_images property_images=19; 
+}
+
+message UpdatePropertyResponse {
+  Property property = 1;
+  string status = 2;  
+  string message = 3;
+}
+
+// GET BY HOST
+message GetPropertyByIdRequest {
+  string property_id = 1;
+}
+
+message GetPropertyByIdResponse {
+  Property property = 1;
+  string status = 2;
+  string message = 3;
+}
+
+
+
+// DELETE
+message DeletePropertyRequest {
+  string property_id = 1;
+}
+
+message DeletePropertyResponse {
+  bool success = 1;
+}
